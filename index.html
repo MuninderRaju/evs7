@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET EVS Mock Test - Part 7 (Pedagogy)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f3e5f5; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #7b1fa2, #9c27b0); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #e1bee7; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ce93d8; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #7b1fa2; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #f3e5f5; border-color: #7b1fa2; }
+        #submit-btn { width: 100%; padding: 15px; background: #7b1fa2; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #7b1fa2; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-1: EVS Grand Test - Part 7</h1>
+        <p>పరిసరాల విజ్ఞానం బోధనా పద్ధతులు | EVS Pedagogy</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #4a148c; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #7b1fa2;">Pedagogy Test Completed!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "NCF 2005 ప్రకారం, ప్రాథమిక స్థాయిలో EVS బోధన ప్రధాన ఉద్దేశ్యం? | According to NCF 2005, the main objective of EVS at primary level is?",
+            options: ["జ్ఞాపకశక్తిని పెంచడం", "తరగతి గది అభ్యాసాన్ని పాఠశాల వెలుపల జీవితంతో అనుసంధానించడం | Linking classroom learning to outside life", "సిలబస్ పూర్తి చేయడం", "పరీక్షల కోసం సిద్ధం చేయడం"],
+            correct: 1
+        },
+        {
+            q: "పరిసరాల విజ్ఞానాన్ని ఏ తరగతి నుండి ఒక ప్రత్యేక సబ్జెక్టుగా ప్రవేశపెట్టారు? | From which class is EVS introduced as a separate subject?",
+            options: ["1వ తరగతి", "3వ తరగతి | 3rd Class", "6వ తరగతి", "అంగన్‌వాడీ"],
+            correct: 1
+        },
+        {
+            q: "EVS లో 'నిరంతర సమగ్ర మూల్యాంకనం' (CCE) దేనిని సూచిస్తుంది? | What does CCE in EVS indicate?",
+            options: ["సంవత్సరం చివరలో ఒకే పరీక్ష", "అభ్యాస ప్రక్రియలో నిరంతర పరిశీలన మరియు అంచనా | Continuous observation and assessment during learning", "కేవలం ఆటలను అంచనా వేయడం", "బట్టీ పట్టడాన్ని ప్రోత్సహించడం"],
+            correct: 1
+        },
+        {
+            q: "బోధనలో 'అమూర్త భావనల నుండి మూర్త భావనలకు' వెళ్లడం సరైనదేనా? | Is it correct to go from 'Abstract to Concrete' in teaching?",
+            options: ["అవును", "కాదు, మూర్త నుండి అమూర్త భావనలకు వెళ్లాలి | No, should go from Concrete to Abstract", "ఎలా వెళ్లినా పర్వాలేదు", "కేవలం అమూర్త భావనలే బోధించాలి"],
+            correct: 1
+        },
+        {
+            q: "ప్రశ్నించడం, పరిశీలించడం మరియు అన్వేషించడం ఏ బోధనా పద్ధతిలో భాగం? | Questioning, observing, and exploring are part of which teaching method?",
+            options: ["ఉపన్యాస పద్ధతి", "అన్వేషణ/కృత్యధార పద్ధతి | Inquiry/Activity-based method", "బట్టీ పద్ధతి", "పాఠ్యపుస్తక పద్ధతి"],
+            correct: 1
+        },
+        {
+            q: "EVS లో 'ఫీల్డ్ విజిట్' (Field Visit) యొక్క ప్రాముఖ్యత ఏమిటి? | What is the importance of a Field Visit in EVS?",
+            options: ["పిల్లలకు విరామం ఇవ్వడానికి", "ప్రత్యక్ష అనుభవాలను అందించడానికి | Providing hands-on/direct experiences", "పిల్లలను బయటకు తీసుకెళ్లడం ఉపాధ్యాయుని బాధ్యత కాబట్టి", "ఫీజు వసూలు చేయడానికి"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో ఏది ప్రాథమిక స్థాయిలో EVS బోధనా సూత్రం కాదు? | Which is NOT a principle of EVS teaching at primary level?",
+            options: ["తెలిసిన దాని నుండి తెలియని దానికి", "సరళం నుండి సంక్లిష్టానికి", "అమూర్త నుండి మూర్తానికి | Abstract to Concrete", "స్థానికం నుండి ప్రపంచానికి"],
+            correct: 2
+        },
+        {
+            q: "పరిసరాల విజ్ఞానంలో 'పర్యావరణం' అంటే? | Environment in EVS means?",
+            options: ["కేవలం మొక్కలు", "కేవలం జంతువులు", "శారీరక, సాంఘిక మరియు సాంస్కృతిక పరిసరాలు | Physical, social, and cultural surroundings", "కేవలం గాలి మరియు నీరు"],
+            correct: 2
+        },
+        {
+            q: "పిల్లలు తమ సొంతంగా జ్ఞానాన్ని నిర్మించుకోవడాన్ని ఏమంటారు? | Children building their own knowledge is called?",
+            options: ["నిర్మాణాత్మక వాదం | Constructivism", "ప్రవర్తనా వాదం", "బట్టీ వాదం", "ఏదీ కాదు"],
+            correct: 0
+        },
+        {
+            q: "EVS లో గ్రాఫ్స్ మరియు పటాలను ఉపయోగించడం ఏ నైపుణ్యాన్ని పెంచుతుంది? | Using graphs and maps in EVS enhances which skill?",
+            options: ["భాషా నైపుణ్యం", "స్థాన మరియు విశ్లేషణా నైపుణ్యం | Spatial and analytical skill", "పాడే నైపుణ్యం", "వినే నైపుణ్యం"],
+            correct: 1
+        },
+        {
+            q: "కృత్యధార బోధనలో ఉపాధ్యాయుని పాత్ర? | Role of teacher in activity-based teaching?",
+            options: ["నియంత", "సౌకర్యకర్త | Facilitator", "బోధకుడు", "మౌన ప్రేక్షకుడూ"],
+            correct: 1
+        },
+        {
+            q: "EVS పాఠ్యపుస్తకాలలో 'చిక్కుకథలు' మరియు 'కథలు' ఎందుకు ఉంటాయి? | Why are puzzles and stories included in EVS textbooks?",
+            options: ["సిలబస్ పెంచడానికి", "ఆలోచనా శక్తిని మరియు సృజనాత్మకతను పెంపొందించడానికి | Developing thinking and creativity", "పిల్లలను నవ్వించడానికి", "పుస్తకాన్ని రంగురంగులగా మార్చడానికి"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో ఏది 'శ్రవణ దృశ్య ఉపకరణం' (Audio-Visual Aid)? | Which of the following is an Audio-Visual Aid?",
+            options: ["రేడియో", "చార్ట్", "టెలివిజన్ | Television", "బ్లాక్ బోర్డ్"],
+            correct: 2
+        },
+        {
+            q: "ప్రయోగాత్మక పద్ధతి (Experimental method) లో మొదటి సోపానం? | First step in experimental method?",
+            options: ["ఫలితాల విశ్లేషణ", "సమస్యను గుర్తించడం | Identifying the problem", "నిర్ధారణ", "ప్రయోగం చేయడం"],
+            correct: 1
+        },
+        {
+            q: "EVS లో ప్రాజెక్ట్ పద్ధతిని (Project Method) ప్రతిపాదించిన వారు? | Who proposed the Project Method in EVS?",
+            options: ["పియాజే", "కిల్ పాట్రిక్ | Kilpatrick", "వైగోట్స్కీ", "బ్రూనర్"],
+            correct: 1
+        },
+        {
+            q: "పర్యావరణ విద్య (Environmental Education) ఎప్పుడు ప్రారంభించాలి? | When should Environmental Education start?",
+            options: ["డిగ్రీ స్థాయిలో", "హైస్కూల్ స్థాయిలో", "ప్రాథమిక స్థాయి నుండి | From Primary level", "ఉద్యోగం వచ్చాక"],
+            correct: 2
+        },
+        {
+            q: "EVS బోధనలో 'గ్రూప్ వర్క్' (Group Work) దేనిని ప్రోత్సహిస్తుంది? | Group work in EVS teaching promotes?",
+            options: ["వ్యక్తిగత పోటీ", "సహకార అభ్యసనం మరియు సామాజిక నైపుణ్యాలు | Cooperative learning and social skills", "గొడవలు", "సమయం వృధా"],
+            correct: 1
+        },
+        {
+            q: "పిల్లల అభ్యసన లోపాలను గుర్తించడానికి చేసే మూల్యాంకనం? | Assessment done to identify learning gaps in children?",
+            options: ["సంగ్రహణాత్మక (Summative)", "లోపనిర్ధారణ (Diagnostic)", "నిర్మాణాత్మక (Formative)", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "EVS పాఠ్యపుస్తకాల్లో భాష ఎలా ఉండాలి? | How should the language in EVS textbooks be?",
+            options: ["కఠినంగా మరియు శాస్త్రీయంగా", "పిల్లల నిత్య జీవిత భాషకు దగ్గరగా | Close to child's everyday language", "సంస్కృత పదాలతో", "కేవలం ఇంగ్లీష్ లో"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో ఏది EVS అభ్యసన సూచిక (Indicator) కాదు? | Which is NOT a learning indicator in EVS?",
+            options: ["పరిశీలన", "వర్గీకరణ", "బట్టీ పట్టడం | Rote memorization", "విశ్లేషణ"],
+            correct: 2
+        },
+        {
+            q: "శేఖర్ అనే ఉపాధ్యాయుడు మొక్కల గురించి బోధించడానికి తోటకి తీసుకెళ్లాడు. ఇది ఏ రకమైన బోధన? | Teacher Shekhar took students to a garden to teach about plants. What kind of teaching is this?",
+            options: ["తరగతి గది బోధన", "క్షేత్ర పర్యటన | Field Trip", "ఉపన్యాస బోధన", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "ప్రాథమిక స్థాయిలో EVS లో 'హార్డ్ కోర్' సైన్స్ విషయాలు ఎందుకు ఉండవు? | Why are hard-core science topics absent in primary EVS?",
+            options: ["పిల్లలకు అర్థం కావు కాబట్టి", "సైన్స్ కంటే పర్యావరణం ముఖ్యం కాబట్టి", "ఏకీకృత విధానం (Integrated approach) వల్ల | Due to Integrated approach", "పుస్తకాలు చిన్నవిగా ఉండటానికి"],
+            correct: 2
+        },
+        {
+            q: "NCF 2005 ప్రకారం EVS బోధనలో ఎన్ని థీమ్స్ (Themes) ఉన్నాయి? | How many themes are there in EVS as per NCF 2005?",
+            options: ["4", "6", "8", "10"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో EVS థీమ్ కానిది ఏది? | Which of the following is NOT an EVS theme?",
+            options: ["కుటుంబం మరియు స్నేహితులు", "ఆహారం", "నీరు", "సౌర కుటుంబం | Solar System"],
+            correct: 3
+        },
+        {
+            q: "సృజనాత్మకతను పెంపొందించే ప్రశ్నలు ఎలా ఉండాలి? | Questions that promote creativity should be?",
+            options: ["అవును/కాదు అని చెప్పేవి", "వివరణాత్మక మరియు స్వేచ్ఛాయుత (Open-ended)", "ఒక్క మాటలో చెప్పేవి", "బహుళ ఐచ్ఛిక ప్రశ్నలు"],
+            correct: 1
+        },
+        {
+            q: "EVS లో 'అనెక్డోటల్ రికార్డ్' (Anecdotal Record) దేనిని నమోదు చేస్తుంది? | What does an Anecdotal Record register in EVS?",
+            options: ["కేవలం మార్కులు", "పిల్లల ప్రవర్తన మరియు ముఖ్యమైన సంఘటనలు | Child's behavior and significant incidents", "హాజరు శాతం", "తల్లిదండ్రుల వివరాలు"],
+            correct: 1
+        },
+        {
+            q: "పిల్లలకి పక్షుల గురించి నేర్పడానికి అత్యంత ప్రభావవంతమైన పద్ధతి? | Most effective way to teach children about birds?",
+            options: ["పక్షుల బొమ్మలు చూపడం", "పక్షుల గురించి వ్యాసం రాయించడం", "పక్షుల గూళ్లు మరియు వాటి అలవాట్లను ప్రత్యక్షంగా పరిశీలించడం | Direct observation of nests and habits", "పక్షుల పేర్లు బట్టీ పట్టించడం"],
+            correct: 2
+        },
+        {
+            q: "EVS క్లాసులో ఉపాధ్యాయుడు స్థానిక వనరులను (Local resources) ఎందుకు ఉపయోగించాలి? | Why should teacher use local resources in EVS class?",
+            options: ["డబ్బు ఆదా చేయడానికి", "పిల్లలకు సులభంగా అర్థమవుతాయి మరియు అనుసంధానించవచ్చు | Easy to understand and relate", "ప్రభుత్వ ఆదేశం కాబట్టి", "స్కూల్లో టీఎల్ఎం లేనప్పుడు"],
+            correct: 1
+        },
+        {
+            q: "బ్లూమ్స్ టెక్సానమీలో 'అన్వయం' (Application) అంటే ఏమిటి? | What is Application in Bloom's Taxonomy?",
+            options: ["నేర్చుకున్న జ్ఞానాన్ని కొత్త పరిస్థితులలో ఉపయోగించడం | Using learned knowledge in new situations", "కేవలం గుర్తుంచుకోవడం", "పటం గీయడం", "వ్యాసం రాయడం"],
+            correct: 0
+        },
+        {
+            q: "EVS లో మ్యాప్ రీడింగ్ (Map Reading) లో ప్రధాన అంశం? | Key element in Map Reading in EVS?",
+            options: ["అందమైన రంగులు", "దిశలు మరియు స్కేల్ అవగాహన | Understanding directions and scale", "పటం పరిమాణం", "దేశాల పేర్లు"],
+            correct: 1
+        }
+    ];
+
+    let timer;
+    let timeLeft = 1800;
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `Time Left: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            if (timeLeft <= 0) { clearInterval(timer); submitQuiz(); }
+        }, 1000);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        clearInterval(timer);
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'None' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = () => { renderQuestions(); startTimer(); };
+</script>
+</body>
+</html>
